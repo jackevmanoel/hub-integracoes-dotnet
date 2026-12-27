@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: hub, POSTGRES_USER: hub, POSTGRES_PASSWORD: hub}
+    ports: ["5432:5432"]
+  api:
+    build: ./backend
+    environment: {ConnectionStrings__Default: "Host=db;Database=hub;Username=hub;Password=hub"}
+    ports: ["5080:8080"]
+    depends_on: [db]
